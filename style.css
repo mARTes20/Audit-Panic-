@@ -1,0 +1,336 @@
+/* ======================================================
+   AUDIT PANIC — style.css  v4.0
+   Estética pixel art, fuentes monospace, colores cálidos
+   ====================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap');
+
+/* ── Variables de paleta ── */
+:root {
+  --bg-dark:       #0d0d1a;
+  --bg-panel:      #14142b;
+  --bg-panel2:     #1e1e3a;
+  --accent-green:  #39ff6a;
+  --accent-yellow: #ffe94d;
+  --accent-red:    #ff4444;
+  --accent-blue:   #4daaff;
+  --accent-orange: #ff9800;
+  --text-main:     #e8e8f8;
+  --text-dim:      #8888aa;
+  --border-pixel:  #3a3a6a;
+  --suspicion-low: #39ff6a;
+  --suspicion-mid: #ffe94d;
+  --suspicion-hi:  #ff4444;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg-dark);
+  overflow: hidden;
+  font-family: 'Press Start 2P', monospace;
+  color: var(--text-main);
+  image-rendering: pixelated;
+}
+
+/* ── Screens ── */
+.screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--bg-dark);
+  z-index: 10;
+}
+.screen.active { display: flex; }
+
+/* ============================
+   PANTALLA DE INICIO
+   ============================ */
+.title-container {
+  text-align: center;
+  margin-bottom: 6px;
+  animation: flicker 3s infinite;
+}
+
+.title-pixel {
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  line-height: 1.1;
+  color: var(--accent-yellow);
+  text-shadow: 4px 4px 0 #a86c00, 0 0 30px rgba(255,233,77,.4);
+  letter-spacing: 6px;
+}
+.title-pixel.accent {
+  color: var(--accent-red);
+  text-shadow: 4px 4px 0 #800000, 0 0 30px rgba(255,68,68,.5);
+}
+.subtitle {
+  font-family: 'VT323', monospace;
+  font-size: clamp(.9rem, 2.2vw, 1.3rem);
+  color: var(--text-dim);
+  margin-top: 10px;
+  max-width: 520px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Controls info box */
+.controls-info {
+  background: var(--bg-panel);
+  border: 2px solid var(--border-pixel);
+  padding: 12px 22px;
+  min-width: 340px;
+}
+.controls-title {
+  font-size: .5rem;
+  color: var(--accent-blue);
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 14px;
+  font-family: 'VT323', monospace;
+  font-size: 1.15rem;
+  color: var(--text-main);
+}
+.controls-grid span:nth-child(odd)  { color: var(--accent-yellow); }
+.controls-grid span:nth-child(even) { color: var(--text-dim); }
+
+/* Pixel buttons */
+.pixel-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(.45rem, 1.4vw, .7rem);
+  padding: 13px 26px;
+  background: var(--accent-green);
+  color: #0a1a0a;
+  border: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #004d1a;
+  transition: transform .08s, box-shadow .08s;
+  letter-spacing: 1px;
+}
+.pixel-btn:hover  { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #004d1a; }
+.pixel-btn:active { transform: translate(2px,2px);  box-shadow: 2px 2px 0 #004d1a; }
+.pixel-btn.danger {
+  background: var(--accent-red);
+  color: #fff;
+  box-shadow: 4px 4px 0 #800000;
+}
+.pixel-btn.danger:hover  { box-shadow: 6px 6px 0 #800000; }
+.pixel-btn.danger:active { box-shadow: 2px 2px 0 #800000; }
+
+.flavor-text {
+  font-family: 'VT323', monospace;
+  font-size: .95rem;
+  color: var(--text-dim);
+  font-style: italic;
+  opacity: .7;
+}
+
+/* ============================
+   PANTALLA DE JUEGO — HUD
+   ============================ */
+#screen-game {
+  flex-direction: column;
+  justify-content: flex-start;
+  background: #0d0d1a;
+  gap: 0;
+}
+
+#hud {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--bg-panel);
+  border-bottom: 2px solid var(--border-pixel);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  transition: background .2s, border-bottom-color .2s;
+}
+
+.hud-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.hud-label {
+  font-size: .34rem;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+.hud-value {
+  font-size: .65rem;
+  color: var(--accent-yellow);
+  min-width: 36px;
+}
+
+/* Bloque objetivo: más ancho, resaltado */
+.hud-target-block { flex: 1; min-width: 160px; }
+.hud-target-value {
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  color: #fff;
+  background: #2a1a00;
+  border: 1px solid var(--accent-orange);
+  padding: 1px 6px;
+  box-shadow: 0 0 8px rgba(255,233,77,.3);
+font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+  animation: targetPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes targetPulse {
+  0%,100% { border-color: var(--accent-orange); color: #fff; }
+  50%      { border-color: var(--accent-yellow); color: var(--accent-yellow); }
+}
+
+/* Barra de sospecha */
+.suspicion-block { flex: 1; min-width: 110px; }
+#suspicion-bar-wrap {
+  width: 100%;
+  height: 11px;
+  background: #1a1a3a;
+  border: 1px solid var(--border-pixel);
+  overflow: hidden;
+}
+#suspicion-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--suspicion-low);
+  transition: width .3s, background .3s;
+}
+
+/* Power-up badges en HUD */
+#hud-powerups {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.hud-powerup {
+  font-family: 'VT323', monospace;
+  font-size: 1rem;
+  background: #2a1a00;
+  border: 1px solid var(--accent-orange);
+  padding: 1px 6px;
+  color: #ffcc44;
+  border-radius: 0;
+}
+.hud-powerup.clips {
+  background: #0d0d2a;
+  border-color: #aaaaee;
+  color: #aaaaee;
+}
+.hud-powerup.hidden { display: none; }
+
+/* ── Canvas ── */
+#gameCanvas {
+  display: block;
+  max-width: 900px;
+  width: 100%;
+  flex: 1;
+  image-rendering: pixelated;
+  cursor: crosshair;
+}
+
+/* ============================
+   PANTALLA DE PAUSA
+   ============================ */
+.pause-screen {
+  background: rgba(0,0,0,0.88) !important;
+  backdrop-filter: blur(4px);
+  z-index: 200;
+}
+.pause-icon { font-size: 3rem; animation: pulse 1.5s infinite; }
+.pause-title {
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  color: var(--accent-blue);
+  text-shadow: 3px 3px 0 #003366;
+  letter-spacing: 6px;
+}
+.pause-tip {
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+.pause-hint {
+  font-size: .35rem;
+  color: var(--text-dim);
+  opacity: .6;
+}
+
+/* ============================
+   GAME OVER / WIN
+   ============================ */
+.go-icon, .win-icon { font-size: 3.5rem; animation: pulse 1s infinite; }
+.go-title {
+  font-size: clamp(.9rem, 3.5vw, 1.6rem);
+  color: var(--accent-red);
+  text-shadow: 3px 3px 0 #500;
+  text-align: center;
+}
+.win-title {
+  font-size: clamp(.9rem, 3.5vw, 1.6rem);
+  color: var(--accent-green);
+  text-shadow: 3px 3px 0 #004d1a;
+  text-align: center;
+}
+.go-sub, .win-sub {
+  font-family: 'VT323', monospace;
+  font-size: clamp(.9rem, 2.5vw, 1.3rem);
+  color: var(--text-dim);
+}
+.go-stats, .win-stats {
+  font-family: 'VT323', monospace;
+  font-size: clamp(.9rem, 2.2vw, 1.2rem);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-pixel);
+  padding: 12px 24px;
+  text-align: center;
+  line-height: 2;
+  color: var(--accent-yellow);
+}
+
+/* ============================
+   ANIMACIONES
+   ============================ */
+@keyframes flicker {
+  0%,100% { opacity:1; }
+  92%      { opacity:1; }
+  93%      { opacity:.7; }
+  94%      { opacity:1; }
+  97%      { opacity:.85; }
+  98%      { opacity:1; }
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.1); }
+}
+
+/* Scanlines CRT */
+#screen-game::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px, transparent 3px,
+    rgba(0,0,0,.1) 3px, rgba(0,0,0,.1) 4px
+  );
+  pointer-events: none;
+  z-index: 50;
+}
